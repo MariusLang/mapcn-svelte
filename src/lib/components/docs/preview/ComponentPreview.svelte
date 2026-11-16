@@ -50,7 +50,7 @@
 </script>
 
 <div
-	class={cn("bg-code overflow-hidden rounded-lg lg:-mx-3", className)}
+	class={cn("bg-code overflow-hidden rounded-lg", className)}
 	style={`--preview-height: ${height}`}
 >
 	<!-- Preview -->
@@ -96,7 +96,7 @@
 			>
 				<Button
 					variant="outline"
-					size="xs"
+					size="sm"
 					onclick={() => (codeExpanded = true)}
 					aria-expanded={codeExpanded}
 					aria-controls={codeId}
