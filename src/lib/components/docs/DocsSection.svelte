@@ -47,20 +47,20 @@
 <section class="space-y-4">
 	{#if title}
 		<div class="group flex w-fit items-baseline gap-2">
-			<h2 id={slug} class="text-foreground scroll-mt-24 text-xl font-semibold tracking-tight">
+			<h2 id={slug} class="text-foreground scroll-mt-24 text-lg font-semibold tracking-tight">
 				{title}
 			</h2>
 			<a
 				href={`#${slug}`}
 				aria-label={`Link to ${title}`}
-				class="text-muted-foreground/60 hover:text-foreground text-xl font-semibold opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+				class="text-muted-foreground/60 hover:text-foreground text-lg font-semibold opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
 				>#</a
 			>
 		</div>
 	{/if}
 
 	<div
-		class="[&_em]:text-muted-foreground space-y-4 text-[15px] leading-[1.75] [&_li]:leading-[1.75] [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-5 [&_p]:leading-[1.75] [&_strong]:font-medium [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5"
+		class="[&_em]:text-muted-foreground space-y-4 text-[15px] leading-7 [&_li]:leading-[1.75] [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-5 [&_p]:leading-[1.75] [&_strong]:font-medium [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5"
 	>
 		{@render children?.()}
 	</div>

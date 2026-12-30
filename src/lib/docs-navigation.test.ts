@@ -14,7 +14,7 @@ describe("docs navigation", () => {
 
 		expect(fullNavItems).toHaveLength(itemCount);
 		expect(fullNavItems[0].href).toBe("/docs");
-		expect(fullNavItems.at(-1)?.href).toBe("/docs/advanced-usage");
+		expect(fullNavItems.at(-1)?.href).toBe("/docs/web-worker");
 	});
 
 	it("includes the main site pages before the docs groups", () => {
@@ -49,7 +49,7 @@ describe("docs navigation", () => {
 			previous: null,
 			next: fullNavItems[1],
 		});
-		expect(findNeighbors("/docs/advanced-usage")).toEqual({
+		expect(findNeighbors("/docs/web-worker")).toEqual({
 			previous: fullNavItems.at(-2) ?? null,
 			next: null,
 		});

@@ -17,7 +17,7 @@
 		code,
 		highlightedCode,
 		files,
-		height = "420px",
+		height = "400px",
 		class: className,
 		children,
 	}:
@@ -54,7 +54,10 @@
 	style={`--preview-height: ${height}`}
 >
 	<!-- Preview -->
-	<div class="bg-background h-(--preview-height) overflow-hidden rounded-lg border *:h-full!">
+	<div
+		data-docs-ignore
+		class="bg-background h-(--preview-height) overflow-hidden rounded-lg border *:h-full!"
+	>
 		{@render children?.()}
 	</div>
 

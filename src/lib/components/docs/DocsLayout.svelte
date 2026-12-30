@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { setContext } from "svelte";
+	import CopyPage from "./CopyPage.svelte";
 	import DocsToc from "./DocsToc.svelte";
 	import { findNeighbors } from "$lib/docs-navigation";
 	import Button from "$lib/registry/ui/button/button.svelte";
@@ -62,19 +63,22 @@
 </script>
 
 <div class="flex min-w-0 flex-1">
-	<div class="mx-auto flex max-w-[52rem] min-w-0 flex-1 flex-col pt-10 pb-20 lg:px-12 lg:pt-12">
-		<div class="space-y-2">
-			<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-3">
-				<h1 class="text-foreground text-3xl font-semibold tracking-tight">{title}</h1>
-				{@render action?.()}
+	<div class="mx-auto flex max-w-[52rem] min-w-0 flex-1 flex-col px-5 pt-8 pb-20 lg:px-10">
+		<article data-docs>
+			<div class="space-y-2">
+				<div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+					<h1 class="text-foreground text-3xl font-semibold tracking-tight">{title}</h1>
+					<div class="flex items-center gap-2" data-docs-ignore>
+						{@render action?.()}{#if pathname}<CopyPage {pathname} />{/if}
+					</div>
+				</div>
+				<p class="text-muted-foreground leading-relaxed">{description}</p>
 			</div>
-			<p class="text-muted-foreground leading-relaxed">{description}</p>
-		</div>
 
-		<div class="mt-12 mb-12 space-y-14 [&>*:has(+[data-slot=docs-note])]:mb-6">
-			{@render children?.()}
-		</div>
-
+			<div class="my-8 space-y-10 [&>*:has(+[data-slot=docs-note])]:mb-6">
+				{@render children?.()}
+			</div>
+		</article>
 		{#if neighbors.previous || neighbors.next}
 			<div class="mt-auto flex items-center justify-between gap-4">
 				{#if neighbors.previous}
@@ -103,7 +107,7 @@
 
 	<aside class="hidden w-42 shrink-0 xl:block">
 		<div
-			class="sticky top-14 -mx-3 max-h-[calc(100svh-3.5rem)] [scrollbar-gutter:stable] overflow-y-auto px-3 pt-12 pb-10"
+			class="sticky top-14 -mx-3 max-h-[calc(100svh-3.5rem)] [scrollbar-gutter:stable] overflow-y-auto px-3 pt-8 pb-10"
 		>
 			<DocsToc items={toc ?? registeredToc} />
 		</div>

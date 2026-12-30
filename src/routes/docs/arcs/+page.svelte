@@ -17,28 +17,22 @@
 	<title>Arcs - mapcn-svelte</title>
 </svelte:head>
 
-<DocsLayout
-	title="Arcs"
-	description="Draw curved connections between two coordinates with hover and click support."
-	pathname="/docs/arcs"
->
+<DocsLayout title="Arcs" description="Connect coordinates with curved lines." pathname="/docs/arcs">
+	<ComponentPreview code={arcSource} highlightedCode={arcHighlighted}>
+		<ArcExample />
+	</ComponentPreview>
 	<DocsSection>
 		<p>
 			Use <DocsCode>MapArc</DocsCode> to draw curved lines between coordinate pairs. Arcs are great for
 			showing flight paths, shipping lanes, or any origin–destination connection where a straight line
 			would feel flat.
 		</p>
-	</DocsSection>
 
-	<DocsSection title="Basic Arc">
 		<p>
 			Pass an array of arcs to the <DocsCode>data</DocsCode> prop. Each arc needs a unique
 			<DocsCode>id</DocsCode> and <DocsCode>from</DocsCode> / <DocsCode>to</DocsCode> coordinates as
 			<DocsCode>[longitude, latitude]</DocsCode> tuples.
 		</p>
-		<ComponentPreview code={arcSource} highlightedCode={arcHighlighted}>
-			<ArcExample />
-		</ComponentPreview>
 	</DocsSection>
 
 	<DocsSection title="Interactive Arcs">

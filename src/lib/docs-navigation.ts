@@ -35,8 +35,17 @@ export const docsNavigation: NavGroup[] = [
 			{ title: "Routes", href: "/docs/routes", icon: Layers2 },
 			{ title: "Arcs", href: "/docs/arcs", icon: Layers2 },
 			{ title: "GeoJSON", href: "/docs/geojson", icon: Layers2 },
+			{ title: "Dot Map", href: "/docs/dot-map", icon: Layers2, new: true },
 			{ title: "Clusters", href: "/docs/clusters", icon: Layers2 },
-			{ title: "Advanced", href: "/docs/advanced-usage", icon: Layers2 },
+		],
+	},
+	{
+		title: "Guides",
+		items: [
+			{ title: "Styling", href: "/docs/styling", icon: BookOpen },
+			{ title: "Basemaps", href: "/docs/basemaps", icon: BookOpen },
+			{ title: "Using MapLibre", href: "/docs/advanced-usage", icon: BookOpen },
+			{ title: "Web Worker", href: "/docs/web-worker", icon: BookOpen },
 		],
 	},
 ];

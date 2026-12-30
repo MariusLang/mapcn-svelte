@@ -52,11 +52,11 @@
 </script>
 
 <svelte:head>
-	<title>Advanced - mapcn-svelte</title>
+	<title>Using MapLibre - mapcn-svelte</title>
 </svelte:head>
 
 <DocsLayout
-	title="Advanced"
+	title="Using MapLibre"
 	description="Access the underlying MapLibre GL instance for advanced customization."
 	pathname="/docs/advanced-usage"
 >

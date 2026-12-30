@@ -11,7 +11,7 @@ import { mapInstallCommand } from "../src/lib/llm-prompts.ts";
 const skillDir = "skills/mapcn-svelte";
 const exampleDir = "src/lib/components/docs/preview/examples";
 // Update after changing the docs examples so installed skills keep stable source links.
-const exampleRevision = "b487adf280f0d20cf4b377b8e116db3017669cab";
+const exampleRevision = "a81bb5af154f56acf760cf2b82678069a8a23071";
 const sourceUrl = `https://raw.githubusercontent.com/MariusLang/mapcn-svelte/${exampleRevision}`;
 const check = process.argv.includes("--check");
 
@@ -92,6 +92,15 @@ const groups = [
 				"Clusters GeoJSON points in MapLibre and supports point and cluster click handlers.",
 		},
 	],
+	[
+		"Dot Map",
+		"dot-map",
+		{
+			MapDots:
+				"Fills polygons with dots. Pass a parsed FeatureCollection and set the projection on Map.",
+			MapDotsProps: "Props accepted by MapDots.",
+		},
+	],
 ] as const;
 
 const code = (value: string) => `\`${value}\``;
@@ -168,7 +177,7 @@ write(
 		"Examples use this repository’s aliases. Adjust them to match your project, and copy any companion files listed in the docs demo.",
 		"",
 		...components,
-		"## Advanced",
+		"## Using MapLibre",
 		"",
 		`[Documentation](${site}/docs/advanced-usage)`,
 		...exampleLinks("advanced-usage"),

@@ -18,11 +18,10 @@
 	<title>Routes - mapcn-svelte</title>
 </svelte:head>
 
-<DocsLayout
-	title="Routes"
-	description="Draw lines and paths connecting coordinates on the map."
-	pathname="/docs/routes"
->
+<DocsLayout title="Routes" description="Draw routes and track progress." pathname="/docs/routes">
+	<ComponentPreview code={routeSource} highlightedCode={routeHighlighted}>
+		<RouteExample />
+	</ComponentPreview>
 	<DocsSection>
 		<p>
 			Use
@@ -30,13 +29,6 @@
 			to draw lines connecting a series of coordinates. Perfect for showing directions, trails, or any
 			path between points.
 		</p>
-	</DocsSection>
-
-	<DocsSection title="Basic Route">
-		<p>Draw a route with numbered stop markers along the path.</p>
-		<ComponentPreview code={routeSource} highlightedCode={routeHighlighted}>
-			<RouteExample />
-		</ComponentPreview>
 	</DocsSection>
 
 	<DocsSection title="Route Progress">
@@ -58,7 +50,8 @@
 		<p>
 			Render one <DocsCode>MapRoute</DocsCode> per option and mark the selected one <DocsCode
 				>active</DocsCode
-			>, it moves on top and uses the <DocsCode>active*</DocsCode> styles. Click a line or a row to switch.
+			> to move it on top. Set width and opacity conditionally to style the selection. Click a line or
+			a row to switch.
 		</p>
 		<ComponentPreview code={osrmRouteSource} highlightedCode={osrmRouteHighlighted} height="500px">
 			<OsrmRouteExample />

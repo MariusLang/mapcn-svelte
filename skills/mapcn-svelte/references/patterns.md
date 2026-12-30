@@ -128,3 +128,11 @@ worker-src 'self' blob:;
 ```
 
 To self-host, place `maplibre-gl-worker.mjs` and `maplibre-gl-shared.mjs` from `node_modules/maplibre-gl/dist/` side by side in `static/` for SvelteKit or `public/` for a Vite app. Call `setWorkerUrl` from `maplibre-gl` with the served worker URL before constructing a map. See [Installation](https://mapcn-svelte.dev/docs/installation#web-worker) for the worker setup.
+
+## Dot maps
+
+Use `MapDots` inside `<Map blank>` with a parsed GeoJSON FeatureCollection. Set `projection={{ type: "globe" }}` on Map for a spherical grid. Lower spacing increases geometry cost. Highlight countries with a match expression on a feature property in `paint["fill-color"]`. See [Dot Map](https://mapcn-svelte.dev/docs/dot-map.md) and [Realtime Visitors](blocks.md#realtime-visitors).
+
+## Styling and deployment
+
+Use conditional color, width, opacity and dashArray props for selected routes. The active prop only controls stacking. Read [Styling](https://mapcn-svelte.dev/docs/styling.md), [Basemaps](https://mapcn-svelte.dev/docs/basemaps.md) and [Web Worker](https://mapcn-svelte.dev/docs/web-worker.md) for custom layers, provider settings and worker hosting.

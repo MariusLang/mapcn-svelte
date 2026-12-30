@@ -26,18 +26,18 @@
 
 <DocsLayout
 	title="Map"
-	description="The simplest way to add an interactive map to your application."
+	description="Create a map and control its camera."
 	pathname="/docs/basic-map"
 >
-	<DocsSection title="Basic Usage">
+	<ComponentPreview code={basicMapSource} highlightedCode={basicMapHighlighted}>
+		<BasicMapExample />
+	</ComponentPreview>
+	<DocsSection>
 		<p>
 			The
 			<DocsCode>Map</DocsCode>
 			component handles MapLibre GL setup, theming, and provides context for child components.
 		</p>
-		<ComponentPreview code={basicMapSource} highlightedCode={basicMapHighlighted}>
-			<BasicMapExample />
-		</ComponentPreview>
 	</DocsSection>
 
 	<DocsSection title="Controlled Mode">

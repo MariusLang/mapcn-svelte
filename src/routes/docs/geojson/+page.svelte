@@ -19,28 +19,24 @@
 
 <DocsLayout
 	title="GeoJSON"
-	description="Render arbitrary GeoJSON as fill and outline layers for choropleths and region maps."
+	description="Draw polygons and outlines from GeoJSON."
 	pathname="/docs/geojson"
-	prev={{ title: "Arcs", href: "/docs/arcs" }}
-	next={{ title: "Clusters", href: "/docs/clusters" }}
 >
+	<ComponentPreview code={geojsonSource} highlightedCode={geojsonHighlighted}>
+		<GeoJSONExample />
+	</ComponentPreview>
 	<DocsSection>
 		<p>
 			Use <DocsCode>MapGeoJSON</DocsCode> to draw polygons, lines, and points from a GeoJSON source as
 			themed fill and outline layers.
 		</p>
-	</DocsSection>
 
-	<DocsSection title="Basic GeoJSON">
 		<p>
 			Point <DocsCode>data</DocsCode> at a GeoJSON URL and the layer renders with a theme-aware monochrome
 			fill and hairline outline out of the box. Here it loads a world map onto a <DocsCode
 				>blank</DocsCode
 			> map.
 		</p>
-		<ComponentPreview code={geojsonSource} highlightedCode={geojsonHighlighted}>
-			<GeoJSONExample />
-		</ComponentPreview>
 	</DocsSection>
 
 	<DocsSection title="Overlay on a Map">
