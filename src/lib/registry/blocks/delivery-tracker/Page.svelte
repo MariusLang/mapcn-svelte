@@ -1,12 +1,5 @@
 <script lang="ts">
-	import {
-		Map,
-		MapMarker,
-		MapRoute,
-		MarkerContent,
-		RouteProgress,
-		RouteMarker,
-	} from "$lib/registry/ui/map";
+	import { Map, MapMarker, MarkerContent, RouteProgress, RouteMarker } from "$lib/registry/ui/map";
 	import * as Badge from "$lib/registry/ui/badge/index.js";
 	import * as Button from "$lib/registry/ui/button/index.js";
 	import * as Card from "$lib/registry/ui/card/index.js";
@@ -16,7 +9,7 @@
 	import Utensils from "@lucide/svelte/icons/utensils";
 	import Truck from "@lucide/svelte/icons/truck";
 	import UserRound from "@lucide/svelte/icons/user-round";
-	import { theme } from "$lib/theme";
+	import DeliveryRoute from "./DeliveryRoute.svelte";
 	import {
 		buildRouteUrl,
 		deliveryMeals,
@@ -45,24 +38,12 @@
 
 	let routeData: OsrmRouteData | null = $state(null);
 	let loading = $state(true);
-	let currentTheme = $state<"light" | "dark">("light");
-	const remainingRouteColor = $derived(
-		currentTheme === "dark" ? routeStyle.remaining.color.dark : routeStyle.remaining.color.light
-	);
-
 	const remainingDuration = $derived.by(() =>
 		routeData ? routeData.duration * (1 - progressFraction) : undefined
 	);
 	const remainingDistance = $derived.by(() =>
 		routeData ? routeData.distance * (1 - progressFraction) : undefined
 	);
-
-	$effect(() => {
-		const unsubscribe = theme.subscribe((value) => {
-			currentTheme = value;
-		});
-		return unsubscribe;
-	});
 
 	$effect(() => {
 		async function fetchRoute() {
@@ -170,16 +151,8 @@
 					maxZoom: mapView.maxZoom,
 				}}
 			>
-				<MapRoute
-					id="delivery-route"
-					coordinates={routeData?.coordinates ?? []}
-					progress={progressFraction}
-					color={remainingRouteColor}
-					width={routeStyle.remaining.width}
-					opacity={routeStyle.remaining.opacity}
-					interactive={false}
-				>
-					<RouteProgress
+				<DeliveryRoute coordinates={routeData?.coordinates ?? []}
+					><RouteProgress
 						color={routeStyle.progress.color}
 						width={routeStyle.progress.width}
 						opacity={routeStyle.progress.opacity}
@@ -203,7 +176,7 @@
 							</div>
 						</MarkerContent>
 					</RouteMarker>
-				</MapRoute>
+				</DeliveryRoute>
 
 				<MapMarker longitude={pickup.lng} latitude={pickup.lat}>
 					<MarkerContent>

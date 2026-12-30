@@ -25,6 +25,7 @@
 		ondragstart?: (lngLat: { lng: number; lat: number }) => void;
 		ondrag?: (lngLat: { lng: number; lat: number }) => void;
 		ondragend?: (lngLat: { lng: number; lat: number }) => void;
+		subpixelPositioning?: boolean;
 		opacityWhenCovered?: MarkerOptions["opacityWhenCovered"];
 		draggable?: boolean;
 		anchor?: Anchor;
@@ -44,6 +45,7 @@
 		ondragstart,
 		ondrag,
 		ondragend,
+		subpixelPositioning,
 		opacityWhenCovered,
 		draggable = false,
 		anchor = "center",
@@ -111,6 +113,7 @@
 		const markerOptions: MarkerOptions = {
 			element: container,
 			draggable: initialDraggable,
+			subpixelPositioning: untrack(() => subpixelPositioning),
 			opacityWhenCovered: untrack(() => opacityWhenCovered),
 			anchor: initialAnchor,
 		};

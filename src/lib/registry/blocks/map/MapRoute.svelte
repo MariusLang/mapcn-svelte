@@ -25,12 +25,8 @@
 		dashArray?: [number, number];
 		/** Fraction traveled, from 0 to 1. Drives RouteProgress and RouteMarker. */
 		progress?: number;
-		/** Raise this route above siblings and apply the active styles. */
+		/** Raise this route above siblings. */
 		active?: boolean;
-		activeColor?: string;
-		activeWidth?: number;
-		activeOpacity?: number;
-		activeDashArray?: [number, number];
 		/** Insert the route and its child layers below this MapLibre layer. */
 		beforeId?: string;
 		children?: Snippet;
@@ -52,10 +48,6 @@
 		dashArray,
 		progress,
 		active = false,
-		activeColor,
-		activeWidth,
-		activeOpacity,
-		activeDashArray,
 		beforeId,
 		children,
 		onclick,
@@ -73,10 +65,6 @@
 	const sourceId = $derived(`route-source-${id}`);
 	const layerId = $derived(`route-layer-${id}`);
 	let ready = $state(false);
-	const resolvedColor = $derived(active ? (activeColor ?? color) : color);
-	const resolvedWidth = $derived(active ? (activeWidth ?? width) : width);
-	const resolvedOpacity = $derived(active ? (activeOpacity ?? opacity) : opacity);
-	const resolvedDashArray = $derived(active ? (activeDashArray ?? dashArray) : dashArray);
 	const measure = $derived(measureRoute(coordinates));
 	const traveled = $derived(
 		progress === undefined ? [] : sliceAtFraction(coordinates, measure, progress)
@@ -99,16 +87,16 @@
 			return progress;
 		},
 		get color() {
-			return resolvedColor;
+			return color;
 		},
 		get width() {
-			return resolvedWidth;
+			return width;
 		},
 		get opacity() {
-			return resolvedOpacity;
+			return opacity;
 		},
 		get dashArray() {
-			return resolvedDashArray;
+			return dashArray;
 		},
 		get beforeId() {
 			return beforeId;
@@ -133,10 +121,10 @@
 		const map = mapCtx.getMap();
 		const loaded = mapCtx.isStyleReady();
 		const initialCoordinates = untrack(() => coordinates);
-		const initialColor = untrack(() => resolvedColor);
-		const initialWidth = untrack(() => resolvedWidth);
-		const initialOpacity = untrack(() => resolvedOpacity);
-		const initialDashArray = untrack(() => resolvedDashArray);
+		const initialColor = untrack(() => color);
+		const initialWidth = untrack(() => width);
+		const initialOpacity = untrack(() => opacity);
+		const initialDashArray = untrack(() => dashArray);
 		const currentSourceId = sourceId;
 		const currentLayerId = layerId;
 
@@ -223,10 +211,10 @@
 
 		if (!loaded || !map || !map.getLayer(layerId)) return;
 
-		map.setPaintProperty(layerId, "line-color", resolvedColor);
-		map.setPaintProperty(layerId, "line-width", resolvedWidth);
-		map.setPaintProperty(layerId, "line-opacity", resolvedOpacity);
-		map.setPaintProperty(layerId, "line-dasharray", resolvedDashArray);
+		map.setPaintProperty(layerId, "line-color", color);
+		map.setPaintProperty(layerId, "line-width", width);
+		map.setPaintProperty(layerId, "line-opacity", opacity);
+		map.setPaintProperty(layerId, "line-dasharray", dashArray);
 	});
 
 	// React to layer membership, not order: moveLayer itself fires styledata.

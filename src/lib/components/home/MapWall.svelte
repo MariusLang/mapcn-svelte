@@ -5,8 +5,8 @@
 
 	const columns: Tile[][] = [
 		["analytics-map", "route-alternatives", "heatmap", "analytics-card"],
-		["logistics-network", "choropleth", "clusters", "route-alternatives"],
-		["delivery-tracker", "globe", "store-locator", "uptime-monitor"],
+		["logistics-network", "choropleth", "clusters", "globe"],
+		["delivery-tracker", "dot-map", "store-locator", "uptime-monitor"],
 	];
 	const rails: Tile[][][] = [
 		[

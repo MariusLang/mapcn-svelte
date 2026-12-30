@@ -11,7 +11,7 @@
 			"type": "registry:ui",
 			"title": "Map",
 			"description": "A MapLibre-powered map component with markers, popups, tooltips, routes, and controls.",
-			"dependencies": ["maplibre-gl@^6", "@lucide/svelte"],
+			"dependencies": ["maplibre-gl@^6.13.0", "@lucide/svelte"],
 			"devDependencies": ["@types/geojson"],
 			"registryDependencies": [],
 			"files": [
@@ -109,6 +109,16 @@
 					"path": "src/lib/registry/blocks/map/index.ts",
 					"type": "registry:ui",
 					"target": "map/index.ts"
+				},
+				{
+					"path": "src/lib/registry/blocks/map/MapDots.svelte",
+					"type": "registry:ui",
+					"target": "map/MapDots.svelte"
+				},
+				{
+					"path": "src/lib/registry/blocks/map/dots.ts",
+					"type": "registry:ui",
+					"target": "map/dots.ts"
 				}
 			],
 			"css": {
@@ -163,8 +173,47 @@
 						"title": "Clusters",
 						"href": "/docs/clusters",
 						"description": "Clustered point layers for dense datasets."
+					},
+					{
+						"title": "Dot Map",
+						"href": "/docs/dot-map",
+						"description": "Fill polygons with dots on flat maps or globes."
 					}
 				]
+			}
+		},
+		{
+			"name": "realtime-visitors",
+			"type": "registry:block",
+			"title": "Realtime Visitors",
+			"description": "Active visitors on a rotating dot globe, with avatar markers and a ranking by country or source.",
+			"dependencies": [],
+			"registryDependencies": ["https://mapcn-svelte.dev/r/map.json", "tabs"],
+			"files": [
+				{
+					"path": "src/lib/registry/blocks/realtime-visitors/Page.svelte",
+					"type": "registry:page",
+					"target": "realtime-visitors/+page.svelte"
+				},
+				{
+					"path": "src/lib/registry/blocks/realtime-visitors/data.ts",
+					"type": "registry:component",
+					"target": "~/src/routes/realtime-visitors/data.ts"
+				},
+				{
+					"path": "src/lib/registry/blocks/realtime-visitors/Globe.svelte",
+					"type": "registry:component",
+					"target": "~/src/routes/realtime-visitors/Globe.svelte"
+				},
+				{
+					"path": "src/lib/use-world-data.svelte.ts",
+					"type": "registry:lib",
+					"target": "use-world-data.svelte.ts"
+				}
+			],
+			"categories": ["analytics", "realtime", "globe"],
+			"meta": {
+				"iframeHeight": "720px"
 			}
 		},
 		{
@@ -225,9 +274,9 @@
 					"target": "use-world-data.svelte.ts"
 				},
 				{
-					"path": "src/lib/theme.ts",
-					"type": "registry:lib",
-					"target": "theme.ts"
+					"path": "src/lib/registry/blocks/choropleth/CountryLayer.svelte",
+					"type": "registry:component",
+					"target": "~/src/routes/choropleth/CountryLayer.svelte"
 				}
 			],
 			"categories": ["visualization", "choropleth"],
@@ -278,9 +327,9 @@
 					"target": "~/src/routes/delivery/data.ts"
 				},
 				{
-					"path": "src/lib/theme.ts",
-					"type": "registry:lib",
-					"target": "theme.ts"
+					"path": "src/lib/registry/blocks/delivery-tracker/DeliveryRoute.svelte",
+					"type": "registry:component",
+					"target": "~/src/routes/delivery/DeliveryRoute.svelte"
 				}
 			],
 			"categories": ["logistics", "tracking", "delivery"],

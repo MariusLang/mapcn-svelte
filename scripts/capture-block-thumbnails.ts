@@ -50,6 +50,7 @@ const showcaseMaps: ShowcaseMap[] = [
 		trim: [90, 95],
 	},
 	{ name: "uptime-monitor", path: "/view/uptime-monitor", trim: [25, 65] },
+	{ name: "realtime-visitors", path: "/view/realtime-visitors" },
 	{ name: "analytics-map", path: "/view/analytics-map" },
 	{
 		name: "store-locator",

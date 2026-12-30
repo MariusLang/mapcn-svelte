@@ -6,6 +6,7 @@ describe("getAllBlocks", () => {
 		const blocks = getAllBlocks();
 
 		expect(blocks.map((block) => block.name)).toEqual([
+			"realtime-visitors",
 			"analytics-map",
 			"choropleth",
 			"analytics-card",
@@ -18,15 +19,15 @@ describe("getAllBlocks", () => {
 		]);
 		expect(blocks.every((block) => block.type === "registry:block")).toBe(true);
 
-		expect(blocks[0]).toMatchObject({
+		expect(blocks[1]).toMatchObject({
 			title: "Analytics Map",
 			categories: ["analytics", "dashboard"],
 			meta: { iframeHeight: "940px" },
 		});
-		expect(blocks[0].registryDependencies).toContain("card");
-		expect(blocks[0].registryDependencies?.some((d) => d.endsWith("/r/map.json"))).toBe(true);
+		expect(blocks[1].registryDependencies).toContain("card");
+		expect(blocks[1].registryDependencies?.some((d) => d.endsWith("/r/map.json"))).toBe(true);
 
-		expect(blocks[5]).toMatchObject({
+		expect(blocks[6]).toMatchObject({
 			title: "Heatmap",
 			files: [
 				{ path: "src/lib/registry/blocks/heatmap/Page.svelte", target: "heatmap/+page.svelte" },
@@ -38,7 +39,7 @@ describe("getAllBlocks", () => {
 			categories: ["visualization", "heatmap"],
 			meta: { iframeHeight: "800px" },
 		});
-		expect(blocks[5].registryDependencies?.some((d) => d.endsWith("/r/map.json"))).toBe(true);
+		expect(blocks[6].registryDependencies?.some((d) => d.endsWith("/r/map.json"))).toBe(true);
 	});
 });
 
@@ -97,7 +98,7 @@ describe("getBlockCategories", () => {
 		]);
 		expect(
 			categories.find(({ slug }) => slug === "analytics")?.blocks.map(({ name }) => name)
-		).toEqual(["analytics-map", "analytics-card", "uptime-monitor"]);
+		).toEqual(["realtime-visitors", "analytics-map", "analytics-card", "uptime-monitor"]);
 		expect(
 			categories.find(({ slug }) => slug === "logistics")?.blocks.map(({ name }) => name)
 		).toEqual(["delivery-tracker", "logistics-network"]);

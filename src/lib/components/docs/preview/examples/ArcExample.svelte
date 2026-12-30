@@ -31,7 +31,7 @@
 	];
 </script>
 
-<div class="h-[420px] w-full">
+<div class="h-[400px] w-full">
 	<Map center={[hub.lng, hub.lat]} zoom={1} projection={{ type: "globe" }}>
 		<MapArc
 			data={arcs}

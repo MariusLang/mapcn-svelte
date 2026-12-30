@@ -14,6 +14,8 @@ export type { RouteAnchor } from "./route.js";
 export { default as MapClusterLayer } from "./MapClusterLayer.svelte";
 export { default as MapArc } from "./MapArc.svelte";
 export type { MapArcDatum, MapArcEvent, MapArcProps } from "./MapArc.svelte";
+export { default as MapDots } from "./MapDots.svelte";
+export type { MapDotsProps } from "./MapDots.svelte";
 export { default as MapGeoJSON } from "./MapGeoJSON.svelte";
 export type { MapGeoJSONEvent, MapGeoJSONProps } from "./MapGeoJSON.svelte";
 export { useMap } from "./use-map.svelte.js";

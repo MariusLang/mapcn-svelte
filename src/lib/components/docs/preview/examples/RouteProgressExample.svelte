@@ -41,7 +41,7 @@
 	let progress = $state(0.45);
 </script>
 
-<div class="relative h-[420px] w-full">
+<div class="relative h-[400px] w-full">
 	<Map center={[-122.4008, 37.7996]} zoom={14.2}>
 		<MapRoute
 			coordinates={route}

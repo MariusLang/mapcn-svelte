@@ -77,10 +77,8 @@
 				coordinates={route.coordinates}
 				active={isSelected}
 				color={routeColor}
-				width={5}
-				opacity={inactiveOpacity}
-				activeWidth={6}
-				activeOpacity={1}
+				width={isSelected ? 6 : 5}
+				opacity={isSelected ? 1 : inactiveOpacity}
 				onclick={() => (selectedIndex = index)}
 			/>
 		{/each}

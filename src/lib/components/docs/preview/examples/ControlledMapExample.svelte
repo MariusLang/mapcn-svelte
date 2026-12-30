@@ -10,7 +10,7 @@
 	});
 </script>
 
-<div class="relative h-[420px] w-full">
+<div class="relative h-[400px] w-full">
 	<Map {viewport} onviewportchange={(v) => (viewport = v)}>
 		<div
 			role="status"
