@@ -4,6 +4,34 @@ Install with `npx shadcn-svelte@latest add https://mapcn-svelte.dev/r/map.json`.
 
 Examples use this repository’s aliases. Adjust them to match your project, and copy any companion files listed in the docs demo.
 
+## Component anatomy
+
+```svelte
+<Map>
+  <MapMarker longitude={...} latitude={...}>
+    <MarkerContent>
+      <MarkerLabel />
+    </MarkerContent>
+    <MarkerPopup />
+    <MarkerTooltip />
+  </MapMarker>
+
+  <MapPopup longitude={...} latitude={...} />
+  <MapControls />
+  <MapRoute coordinates={...} progress={...}>
+    <RouteProgress />
+    <RouteMarker at="progress">
+      <MarkerContent />
+    </RouteMarker>
+  </MapRoute>
+
+  <MapArc data={...} />
+  <MapGeoJSON data={...} />
+  <MapClusterLayer data={...} />
+  <MapDots data={...} />
+</Map>
+```
+
 ## Map
 
 [Documentation](https://mapcn-svelte.dev/docs/basic-map)
@@ -16,8 +44,6 @@ Example source:
 
 - [BasicMapExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/BasicMapExample.svelte)
 - [ControlledMapExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/ControlledMapExample.svelte)
-- [BlankMapExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/BlankMapExample.svelte)
-- [CustomStyleExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/CustomStyleExample.svelte)
 
 ## Controls
 
@@ -120,6 +146,23 @@ Example source:
 - [DotMapExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/DotMapExample.svelte)
 - [DotMapHighlightExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/DotMapHighlightExample.svelte)
 - [DotMapGlobeExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/DotMapGlobeExample.svelte)
+
+## Styling
+
+[Documentation](https://mapcn-svelte.dev/docs/styling)
+
+Example source:
+
+- [StylingExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/StylingExample.svelte)
+
+## Basemaps
+
+[Documentation](https://mapcn-svelte.dev/docs/basemaps)
+
+Example source:
+
+- [CustomStyleExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/CustomStyleExample.svelte)
+- [BlankMapExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/BlankMapExample.svelte)
 
 ## Using MapLibre
 

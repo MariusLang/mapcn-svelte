@@ -28,6 +28,9 @@ export function useCopy(resetAfter = 2000) {
 
 	return {
 		copy,
+		get failed() {
+			return status === "failed";
+		},
 		get copied() {
 			return status === "copied";
 		},

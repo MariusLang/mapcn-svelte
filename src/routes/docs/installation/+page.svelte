@@ -36,8 +36,6 @@
 	description="How to install and set up mapcn in your project."
 	pathname="/docs/installation"
 >
-	{#snippet action()}<AgentPrompt />{/snippet}
-
 	<DocsSection title="Prerequisites">
 		<p>
 			A project with
@@ -56,7 +54,11 @@
 		<p>
 			This will install
 			<DocsCode>maplibre-gl</DocsCode>
-			and add the map component to your project.
+			and add the map component to your project. Use MapLibre GL 6.13 or newer.
+		</p>
+		<AgentPrompt />
+		<p>
+			For strict CSP or self-hosting, see <DocsLink href="/docs/web-worker">Web Worker</DocsLink>.
 		</p>
 	</DocsSection>
 
@@ -71,15 +73,10 @@
 			</Map>
 		</Card>
 		<DocsNote>
-			<strong>Note:</strong> The map uses free CARTO basemap tiles by default. Tiles automatically switch
-			between light and dark themes.
+			<strong>Note:</strong> The map uses free CARTO basemap tiles by default. Tiles automatically
+			switch between light and dark themes. Read <DocsLink href="/docs/basemaps#going-to-production"
+				>Going to Production</DocsLink
+			> before you ship.
 		</DocsNote>
 	</DocsSection>
-
-	<DocsSection
-		><p>
-			For strict CSP or self-hosting, see <DocsLink href="/docs/web-worker">Web Worker</DocsLink>.
-			Use MapLibre GL 6.13 or newer.
-		</p></DocsSection
-	></DocsLayout
->
+</DocsLayout>

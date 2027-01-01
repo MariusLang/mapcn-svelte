@@ -163,7 +163,7 @@
 		</Command.Group>
 	</Command.List>
 	<div
-		class="text-muted-foreground bg-muted/30 mt-1 flex items-center justify-between border-t px-5 py-2.5 text-xs"
+		class="text-muted-foreground border-border/75 flex items-center justify-between border-t px-5 py-2.5 text-xs"
 	>
 		<div class="flex items-center gap-2.5">
 			<span class="flex items-center gap-1.5">

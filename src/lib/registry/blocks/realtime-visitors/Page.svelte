@@ -100,7 +100,12 @@
 									class="bg-primary/10 absolute inset-y-1 left-0 rounded-sm"
 									style:width={(100 * row.visitors) / rows[0].visitors + "%"}
 								></span>
-								{#if code}<img src={getFlagUrl(code)} alt="" class="w-5 rounded-xs" />{/if}
+								{#if code}<img
+										draggable="false"
+										src={getFlagUrl(code)}
+										alt=""
+										class="w-5 rounded-xs"
+									/>{/if}
 								<span class="flex-1">{row.name}</span><span class="tabular-nums"
 									>{row.visitors}</span
 								>

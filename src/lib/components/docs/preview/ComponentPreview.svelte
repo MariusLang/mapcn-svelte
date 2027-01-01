@@ -50,7 +50,9 @@
 </script>
 
 <div
-	class={cn("bg-code overflow-hidden rounded-lg", className)}
+	data-slot="docs-block"
+	data-language="svelte"
+	class={cn("bg-code overflow-hidden rounded-lg not-last:mb-8!", className)}
 	style={`--preview-height: ${height}`}
 >
 	<!-- Preview -->
@@ -89,13 +91,13 @@
 
 		<CodeSurface
 			id={codeId}
-			class={cn(codeExpanded ? "max-h-[420px] overflow-auto" : "max-h-26 overflow-hidden")}
+			class={cn(codeExpanded ? "max-h-[400px] overflow-auto" : "max-h-24 overflow-hidden")}
 			html={currentFile.highlightedCode}
 		/>
 
 		{#if !codeExpanded}
 			<div
-				class="from-surface to-surface/0 pointer-events-none absolute inset-x-0 bottom-0 flex w-full items-center justify-center bg-linear-to-t pt-12 pb-4"
+				class="from-surface to-surface/0 pointer-events-none absolute inset-x-0 bottom-0 flex w-full items-center justify-center bg-linear-to-t pt-10 pb-4"
 			>
 				<Button
 					variant="outline"
@@ -105,7 +107,7 @@
 					aria-controls={codeId}
 					class="dark:bg-background dark:hover:bg-muted pointer-events-auto"
 				>
-					View Code
+					Show code
 				</Button>
 			</div>
 		{/if}

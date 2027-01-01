@@ -20,7 +20,7 @@
 	}
 </script>
 
-<PageHeader animated class="pt-7 pb-12 md:pt-12 md:pb-14 lg:pt-16">
+<PageHeader animated class="pt-8 pb-12 md:pt-14 md:pb-14 lg:pt-18">
 	<a
 		href="/docs/skill"
 		class="animate-fade-up animate-stagger bg-muted/50 text-foreground/80 ring-foreground/5 hover:bg-muted dark:bg-muted/30 -mb-1 inline-flex items-center gap-0.5 rounded-full py-1 pr-1.5 pl-2.5 text-xs font-medium ring-1"

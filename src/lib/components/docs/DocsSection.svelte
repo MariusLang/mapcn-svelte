@@ -44,23 +44,26 @@
 	});
 </script>
 
-<section class="space-y-4">
+<section class="space-y-5">
 	{#if title}
 		<div class="group flex w-fit items-baseline gap-2">
-			<h2 id={slug} class="text-foreground scroll-mt-24 text-lg font-semibold tracking-tight">
+			<h2
+				id={slug}
+				class="text-foreground scroll-mt-24 text-xl font-medium tracking-tight md:text-[1.375rem]"
+			>
 				{title}
 			</h2>
 			<a
 				href={`#${slug}`}
 				aria-label={`Link to ${title}`}
-				class="text-muted-foreground/60 hover:text-foreground text-lg font-semibold opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+				class="text-muted-foreground/60 hover:text-foreground text-xl font-medium opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
 				>#</a
 			>
 		</div>
 	{/if}
 
 	<div
-		class="[&_em]:text-muted-foreground space-y-4 text-[15px] leading-7 [&_li]:leading-[1.75] [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-5 [&_p]:leading-[1.75] [&_strong]:font-medium [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5"
+		class="[&_em]:text-muted-foreground [&_strong]:text-foreground [&>ol]:text-foreground/85 [&>ol]:marker:text-muted-foreground [&>p]:text-foreground/85 [&>ul]:text-foreground/85 [&>ul]:marker:text-muted-foreground space-y-4 leading-[1.75] [&_strong]:font-medium [&>*:has(+[data-slot=docs-block])]:mb-6 [&>[data-slot=docs-block]:not(:last-child)]:mb-6 [&>ol]:list-decimal [&>ol]:space-y-2 [&>ol]:pl-5 [&>ol>li]:leading-[1.75] [&>p]:leading-[1.75] [&>ul]:list-disc [&>ul]:space-y-2 [&>ul]:pl-5 [&>ul>li]:leading-[1.75]"
 	>
 		{@render children?.()}
 	</div>

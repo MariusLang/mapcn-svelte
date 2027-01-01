@@ -1,3 +1,4 @@
+import FileText from "@lucide/svelte/icons/file-text";
 import BookOpen from "@lucide/svelte/icons/book-open";
 import CornerDownRight from "@lucide/svelte/icons/corner-down-right";
 import Layers2 from "@lucide/svelte/icons/layers-2";
@@ -42,10 +43,10 @@ export const docsNavigation: NavGroup[] = [
 	{
 		title: "Guides",
 		items: [
-			{ title: "Styling", href: "/docs/styling", icon: BookOpen },
-			{ title: "Basemaps", href: "/docs/basemaps", icon: BookOpen },
-			{ title: "Using MapLibre", href: "/docs/advanced-usage", icon: BookOpen },
-			{ title: "Web Worker", href: "/docs/web-worker", icon: BookOpen },
+			{ title: "Styling", href: "/docs/styling", icon: FileText },
+			{ title: "Basemaps", href: "/docs/basemaps", icon: FileText },
+			{ title: "Using MapLibre", href: "/docs/advanced-usage", icon: FileText },
+			{ title: "Web Worker", href: "/docs/web-worker", icon: FileText },
 		],
 	},
 ];

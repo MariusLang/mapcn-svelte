@@ -8,6 +8,8 @@ import {
 } from "../src/lib/llm-content.ts";
 import { mapInstallCommand } from "../src/lib/llm-prompts.ts";
 
+import { anatomyCode } from "../src/lib/map-anatomy.ts";
+
 const skillDir = "skills/mapcn-svelte";
 const exampleDir = "src/lib/components/docs/preview/examples";
 // Update after changing the docs examples so installed skills keep stable source links.
@@ -176,7 +178,20 @@ write(
 		"",
 		"Examples use this repository’s aliases. Adjust them to match your project, and copy any companion files listed in the docs demo.",
 		"",
+		"## Component anatomy",
+		"",
+		"```svelte",
+		anatomyCode,
+		"```",
+		"",
 		...components,
+		...["Styling", "Basemaps"].flatMap((title) => [
+			"## " + title,
+			"",
+			`[Documentation](${site}/docs/${title.toLowerCase()})`,
+			...exampleLinks(title.toLowerCase()),
+			"",
+		]),
 		"## Using MapLibre",
 		"",
 		`[Documentation](${site}/docs/advanced-usage)`,

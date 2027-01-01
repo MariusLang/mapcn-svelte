@@ -40,20 +40,20 @@
 			<TableBody>
 				{#each props as prop}
 					<TableRow>
-						<TableCell class="text-primary py-3 align-top font-mono">
+						<TableCell class="py-3 align-top font-mono">
 							<DocsCode className="text-[13px]">{prop.name}</DocsCode>
 						</TableCell>
 
-						<TableCell class="text-muted-foreground py-3 align-top font-mono whitespace-normal">
+						<TableCell class="text-foreground/70 py-3 align-top font-mono whitespace-normal">
 							<DocsCode className="text-xs">{prop.type}</DocsCode>
 						</TableCell>
 
-						<TableCell class="text-muted-foreground py-3 align-top font-mono">
+						<TableCell class="text-foreground/70 py-3 align-top font-mono">
 							<DocsCode className="text-xs whitespace-normal">{prop.default ?? "—"}</DocsCode>
 						</TableCell>
 
 						<TableCell
-							class="text-muted-foreground min-w-45 py-3 text-sm leading-relaxed whitespace-normal"
+							class="text-foreground/70 min-w-45 py-3 text-sm leading-relaxed whitespace-normal"
 						>
 							{prop.description}
 						</TableCell>

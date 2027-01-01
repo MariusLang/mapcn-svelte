@@ -7,29 +7,7 @@
 	import DocsCode from "$lib/components/docs/DocsCode.svelte";
 	import DocsPropTable from "$lib/components/docs/DocsPropTable.svelte";
 
-	const anatomyCode = `<Map>
-  <MapMarker longitude={...} latitude={...}>
-    <MarkerContent>
-      <MarkerLabel />
-    </MarkerContent>
-    <MarkerPopup />
-    <MarkerTooltip />
-  </MapMarker>
-
-  <MapPopup longitude={...} latitude={...} />
-  <MapControls />
-  <MapRoute coordinates={...} progress={...}>
-    <RouteProgress />
-    <RouteMarker at="progress">
-      <MarkerContent />
-    </RouteMarker>
-  </MapRoute>
-
-  <MapArc data={...} />
-  <MapGeoJSON data={...} />
-  <MapClusterLayer data={...} />
-  <MapDots data={...} />
-</Map>`;
+	import { anatomyCode } from "$lib/map-anatomy";
 
 	const useMapCode = `<script lang="ts">
   import { useMap } from "$lib/components/ui/map";
