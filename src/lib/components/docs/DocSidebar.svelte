@@ -10,21 +10,21 @@
 
 <Sidebar.Root
 	collapsible="none"
-	class="sticky top-14 z-30 -ml-4 hidden h-[calc(100svh-3.5rem)] w-48 shrink-0 overscroll-none bg-transparent lg:flex"
+	class="sticky top-16 z-30 -ml-4 hidden h-[calc(100svh-4rem)] w-65 shrink-0 overscroll-none bg-transparent lg:flex"
 >
-	<Sidebar.Content class="no-scrollbar overflow-x-hidden pt-10">
+	<Sidebar.Content class="no-scrollbar overflow-x-hidden pt-11 pb-10">
 		{#each navigation as group (group.title)}
 			<Sidebar.Group>
-				<Sidebar.GroupLabel>
+				<Sidebar.GroupLabel class="text-[13px]">
 					{group.title}
 				</Sidebar.GroupLabel>
 				<Sidebar.GroupContent>
-					<Sidebar.Menu>
+					<Sidebar.Menu class="gap-px">
 						{#each group.items as item (item.href)}
 							<Sidebar.MenuItem>
 								<Sidebar.MenuButton
 									isActive={pathname === item.href}
-									class="text-foreground hover:bg-sidebar-accent/50 data-[active=true]:font-medium"
+									class="text-foreground hover:bg-sidebar-accent/50 active:bg-sidebar-accent/50 h-9 font-medium"
 									onclick={() => {
 										goto(item.href);
 									}}

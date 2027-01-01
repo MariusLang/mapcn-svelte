@@ -26,7 +26,11 @@
 	});
 </script>
 
-<div class="relative w-full overflow-hidden rounded-lg">
+<div
+	data-slot="docs-block"
+	data-language={language}
+	class="relative w-full overflow-hidden rounded-lg"
+>
 	{#if filename}
 		<div
 			class="bg-code border-border/60 flex items-center justify-between gap-3 border-b py-1 pr-2 pl-4"

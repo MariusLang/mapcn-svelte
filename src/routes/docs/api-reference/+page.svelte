@@ -7,28 +7,7 @@
 	import DocsCode from "$lib/components/docs/DocsCode.svelte";
 	import DocsPropTable from "$lib/components/docs/DocsPropTable.svelte";
 
-	const anatomyCode = `<Map>
-  <MapMarker longitude={...} latitude={...}>
-    <MarkerContent>
-      <MarkerLabel />
-    </MarkerContent>
-    <MarkerPopup />
-    <MarkerTooltip />
-  </MapMarker>
-
-  <MapPopup longitude={...} latitude={...} />
-  <MapControls />
-  <MapRoute coordinates={...} progress={...}>
-    <RouteProgress />
-    <RouteMarker at="progress">
-      <MarkerContent />
-    </RouteMarker>
-  </MapRoute>
-
-  <MapArc data={...} />
-  <MapGeoJSON data={...} />
-  <MapClusterLayer data={...} />
-</Map>`;
+	import { anatomyCode } from "$lib/map-anatomy";
 
 	const useMapCode = `<script lang="ts">
   import { useMap } from "$lib/components/ui/map";
@@ -174,8 +153,9 @@
 		<CodeBlock code={useMapCode} language="svelte" />
 		<p>
 			The context exposes <DocsCode>map</DocsCode>, <DocsCode>isLoaded</DocsCode>,
-			<DocsCode>isStyleReady</DocsCode>, and <DocsCode>resolvedTheme</DocsCode> as reactive getters. Read
-			them inside an effect or event handler.
+			<DocsCode>isStyleReady</DocsCode>, <DocsCode>isGlobe</DocsCode>, and <DocsCode
+				>resolvedTheme</DocsCode
+			> as reactive getters. Read them inside an effect or event handler.
 		</p>
 	</DocsSection>
 
@@ -255,6 +235,11 @@
 
 		<DocsPropTable
 			props={[
+				{
+					name: "subpixelPositioning",
+					type: "boolean",
+					description: "Keep fractional pixel positions for smooth motion.",
+				},
 				{
 					name: "longitude",
 					type: "number",
@@ -543,8 +528,7 @@
 		<p>
 			<DocsCode>progress</DocsCode> marks how far along the route you are; add a <DocsCode
 				>RouteProgress</DocsCode
-			> child to draw that portion. Mark one route <DocsCode>active</DocsCode> to raise it above its siblings
-			with the <DocsCode>active*</DocsCode> styles.
+			> child to draw that portion. Mark one route <DocsCode>active</DocsCode> to raise it above its siblings.
 		</p>
 
 		<DocsPropTable
@@ -583,28 +567,7 @@
 					name: "active",
 					type: "boolean",
 					default: "false",
-					description:
-						"Raise this route and its child layers above siblings and apply active styles.",
-				},
-				{
-					name: "activeColor",
-					type: "string",
-					description: "Active line color. Falls back to color.",
-				},
-				{
-					name: "activeWidth",
-					type: "number",
-					description: "Active line width. Falls back to width.",
-				},
-				{
-					name: "activeOpacity",
-					type: "number",
-					description: "Active line opacity. Falls back to opacity.",
-				},
-				{
-					name: "activeDashArray",
-					type: "[number, number]",
-					description: "Active dash pattern. Falls back to dashArray.",
+					description: "Raise this route and its child layers above siblings.",
 				},
 				{
 					name: "beforeId",
@@ -812,7 +775,8 @@
 				{
 					name: "fillHoverPaint",
 					type: "FillLayerSpecification['paint']",
-					description: "Paint for the hovered feature. Set promoteId for hover state.",
+					description:
+						"Paint for the hovered feature. Set promoteId and interactive for hover state.",
 				},
 				{
 					name: "onclick",
@@ -900,4 +864,38 @@
 			]}
 		/>
 	</DocsSection>
-</DocsLayout>
+	<DocsSection title="MapDots"
+		><p>
+			Fill polygons and multipolygons with a grid of dots. Holes remain empty. Each feature retains
+			its ID and properties.
+		</p>
+		<DocsPropTable
+			props={[
+				{
+					name: "data",
+					type: "GeoJSON.FeatureCollection",
+					description: "Parsed polygon features, required.",
+				},
+				{ name: "id", type: "string", description: "Unique source and layer identifier suffix." },
+				{
+					name: "spacing",
+					type: "number",
+					default: "3",
+					description: "Positive grid spacing in degrees.",
+				},
+				{
+					name: "size",
+					type: "number",
+					default: "0.6",
+					description: "Dot diameter relative to spacing, from 0 to 1.",
+				},
+				{
+					name: "paint",
+					type: "FillLayerSpecification['paint']",
+					description: "Overrides the theme-aware fill.",
+				},
+				{ name: "beforeId", type: "string", description: "Insert dots below this layer." },
+			]}
+		/></DocsSection
+	></DocsLayout
+>

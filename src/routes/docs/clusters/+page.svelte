@@ -16,9 +16,12 @@
 
 <DocsLayout
 	title="Clusters"
-	description="Visualize large datasets with automatic point clustering."
+	description="Group nearby points as the map zooms out."
 	pathname="/docs/clusters"
 >
+	<ComponentPreview code={clusterSource} highlightedCode={clusterHighlighted}>
+		<ClusterExample />
+	</ComponentPreview>
 	<DocsSection>
 		<p>
 			The
@@ -26,12 +29,7 @@
 			component uses MapLibre's built-in clustering to efficiently render large numbers of points. Points
 			are automatically grouped into clusters at low zoom levels, and expand as you zoom in.
 		</p>
-	</DocsSection>
 
-	<DocsSection title="Basic Example">
 		<p>Click on clusters to zoom in. Click individual points to see details in a popup.</p>
-		<ComponentPreview code={clusterSource} highlightedCode={clusterHighlighted}>
-			<ClusterExample />
-		</ComponentPreview>
 	</DocsSection>
 </DocsLayout>

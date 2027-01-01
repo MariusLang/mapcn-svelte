@@ -8,6 +8,18 @@ Blocks are complete Svelte pages with sample data. Replace the sample data with 
 - In standalone Svelte or Vite, move the page and its companion files to the appropriate feature directory, rename `+page.svelte` to a regular component such as `StoreLocator.svelte`, and mount it or register it with the app’s router.
 - The lists below show registry targets. A target starting with `~/` is relative to the project root. Shared library files resolve under the configured library alias, and imports of the map resolve through the UI alias. Confirm the resolved paths in the CLI output.
 
+## Realtime Visitors
+
+Active visitors on a rotating dot globe, with avatar markers and a ranking by country or source.
+
+```sh
+npx shadcn-svelte@latest add https://mapcn-svelte.dev/r/realtime-visitors.json
+```
+
+- Registry file targets — `realtime-visitors/+page.svelte`, `~/src/routes/realtime-visitors/data.ts`, `~/src/routes/realtime-visitors/Globe.svelte`, `use-world-data.svelte.ts`
+- Registry dependencies — `https://mapcn-svelte.dev/r/map.json`, `tabs`
+- [Preview and source](https://mapcn-svelte.dev/blocks/realtime-visitors)
+
 ## Analytics Map
 
 Real-time analytics overview with a world map, breakdown cards, and device stats.
@@ -28,7 +40,7 @@ World choropleth map shading countries by a metric, with a hover tooltip and leg
 npx shadcn-svelte@latest add https://mapcn-svelte.dev/r/choropleth.json
 ```
 
-- Registry file targets — `choropleth/+page.svelte`, `~/src/routes/choropleth/data.ts`, `use-world-data.svelte.ts`, `theme.ts`
+- Registry file targets — `choropleth/+page.svelte`, `~/src/routes/choropleth/data.ts`, `use-world-data.svelte.ts`, `~/src/routes/choropleth/CountryLayer.svelte`
 - Registry dependencies — `https://mapcn-svelte.dev/r/map.json`
 - [Preview and source](https://mapcn-svelte.dev/blocks/choropleth)
 
@@ -52,7 +64,7 @@ Live order tracking with route progress, courier position, and order details.
 npx shadcn-svelte@latest add https://mapcn-svelte.dev/r/delivery-tracker.json
 ```
 
-- Registry file targets — `delivery/+page.svelte`, `~/src/routes/delivery/data.ts`, `theme.ts`
+- Registry file targets — `delivery/+page.svelte`, `~/src/routes/delivery/data.ts`, `~/src/routes/delivery/DeliveryRoute.svelte`
 - Registry dependencies — `https://mapcn-svelte.dev/r/map.json`, `card`, `badge`, `button`
 - [Preview and source](https://mapcn-svelte.dev/blocks/delivery-tracker)
 

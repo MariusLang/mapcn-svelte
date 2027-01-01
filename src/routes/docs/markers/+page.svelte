@@ -26,9 +26,12 @@
 
 <DocsLayout
 	title="Markers"
-	description="Add interactive markers to your map with popups and tooltips."
+	description="Add markers, tooltips and popups."
 	pathname="/docs/markers"
 >
+	<ComponentPreview code={markersSource} highlightedCode={markersHighlighted}>
+		<MarkersExample />
+	</ComponentPreview>
 	<DocsSection>
 		<p>
 			Use
@@ -47,13 +50,6 @@
 		</DocsLink>
 		instead. Rendering many DOM markers can make the browser sluggish.
 	</DocsNote>
-
-	<DocsSection title="Basic Example">
-		<p>Simple markers with tooltips and popups showing location information.</p>
-		<ComponentPreview code={markersSource} highlightedCode={markersHighlighted}>
-			<MarkersExample />
-		</ComponentPreview>
-	</DocsSection>
 
 	<DocsSection title="Rich Popups">
 		<p>

@@ -4,6 +4,34 @@ Install with `npx shadcn-svelte@latest add https://mapcn-svelte.dev/r/map.json`.
 
 Examples use this repository’s aliases. Adjust them to match your project, and copy any companion files listed in the docs demo.
 
+## Component anatomy
+
+```svelte
+<Map>
+  <MapMarker longitude={...} latitude={...}>
+    <MarkerContent>
+      <MarkerLabel />
+    </MarkerContent>
+    <MarkerPopup />
+    <MarkerTooltip />
+  </MapMarker>
+
+  <MapPopup longitude={...} latitude={...} />
+  <MapControls />
+  <MapRoute coordinates={...} progress={...}>
+    <RouteProgress />
+    <RouteMarker at="progress">
+      <MarkerContent />
+    </RouteMarker>
+  </MapRoute>
+
+  <MapArc data={...} />
+  <MapGeoJSON data={...} />
+  <MapClusterLayer data={...} />
+  <MapDots data={...} />
+</Map>
+```
+
 ## Map
 
 [Documentation](https://mapcn-svelte.dev/docs/basic-map)
@@ -14,10 +42,8 @@ Examples use this repository’s aliases. Adjust them to match your project, and
 
 Example source:
 
-- [BasicMapExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/b487adf280f0d20cf4b377b8e116db3017669cab/src/lib/components/docs/preview/examples/BasicMapExample.svelte)
-- [ControlledMapExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/b487adf280f0d20cf4b377b8e116db3017669cab/src/lib/components/docs/preview/examples/ControlledMapExample.svelte)
-- [BlankMapExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/b487adf280f0d20cf4b377b8e116db3017669cab/src/lib/components/docs/preview/examples/BlankMapExample.svelte)
-- [CustomStyleExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/b487adf280f0d20cf4b377b8e116db3017669cab/src/lib/components/docs/preview/examples/CustomStyleExample.svelte)
+- [BasicMapExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/BasicMapExample.svelte)
+- [ControlledMapExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/ControlledMapExample.svelte)
 
 ## Controls
 
@@ -27,7 +53,7 @@ Example source:
 
 Example source:
 
-- [MapControlsExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/b487adf280f0d20cf4b377b8e116db3017669cab/src/lib/components/docs/preview/examples/MapControlsExample.svelte)
+- [MapControlsExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/MapControlsExample.svelte)
 
 ## Markers
 
@@ -41,9 +67,9 @@ Example source:
 
 Example source:
 
-- [MarkersExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/b487adf280f0d20cf4b377b8e116db3017669cab/src/lib/components/docs/preview/examples/MarkersExample.svelte)
-- [PopupExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/b487adf280f0d20cf4b377b8e116db3017669cab/src/lib/components/docs/preview/examples/PopupExample.svelte)
-- [DraggableMarkerExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/b487adf280f0d20cf4b377b8e116db3017669cab/src/lib/components/docs/preview/examples/DraggableMarkerExample.svelte)
+- [MarkersExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/MarkersExample.svelte)
+- [PopupExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/PopupExample.svelte)
+- [DraggableMarkerExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/DraggableMarkerExample.svelte)
 
 ## Popups
 
@@ -53,7 +79,8 @@ Example source:
 
 Example source:
 
-- [StandalonePopupExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/b487adf280f0d20cf4b377b8e116db3017669cab/src/lib/components/docs/preview/examples/StandalonePopupExample.svelte)
+- [StandalonePopupExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/StandalonePopupExample.svelte)
+- [PopupClickExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/PopupClickExample.svelte)
 
 ## Routes
 
@@ -66,9 +93,9 @@ Example source:
 
 Example source:
 
-- [RouteProgressExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/b487adf280f0d20cf4b377b8e116db3017669cab/src/lib/components/docs/preview/examples/RouteProgressExample.svelte)
-- [RouteExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/b487adf280f0d20cf4b377b8e116db3017669cab/src/lib/components/docs/preview/examples/RouteExample.svelte)
-- [OsrmRouteExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/b487adf280f0d20cf4b377b8e116db3017669cab/src/lib/components/docs/preview/examples/OsrmRouteExample.svelte)
+- [RouteProgressExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/RouteProgressExample.svelte)
+- [RouteExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/RouteExample.svelte)
+- [OsrmRouteExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/OsrmRouteExample.svelte)
 
 ## Arcs
 
@@ -81,8 +108,8 @@ Example source:
 
 Example source:
 
-- [ArcExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/b487adf280f0d20cf4b377b8e116db3017669cab/src/lib/components/docs/preview/examples/ArcExample.svelte)
-- [InteractiveArcExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/b487adf280f0d20cf4b377b8e116db3017669cab/src/lib/components/docs/preview/examples/InteractiveArcExample.svelte)
+- [ArcExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/ArcExample.svelte)
+- [InteractiveArcExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/InteractiveArcExample.svelte)
 
 ## GeoJSON
 
@@ -94,8 +121,8 @@ Example source:
 
 Example source:
 
-- [GeoJSONExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/b487adf280f0d20cf4b377b8e116db3017669cab/src/lib/components/docs/preview/examples/GeoJSONExample.svelte)
-- [MapOverlayExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/b487adf280f0d20cf4b377b8e116db3017669cab/src/lib/components/docs/preview/examples/MapOverlayExample.svelte)
+- [GeoJSONExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/GeoJSONExample.svelte)
+- [MapOverlayExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/MapOverlayExample.svelte)
 
 ## Clusters
 
@@ -105,14 +132,44 @@ Example source:
 
 Example source:
 
-- [ClusterExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/b487adf280f0d20cf4b377b8e116db3017669cab/src/lib/components/docs/preview/examples/ClusterExample.svelte)
+- [ClusterExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/ClusterExample.svelte)
 
-## Advanced
+## Dot Map
+
+[Documentation](https://mapcn-svelte.dev/docs/dot-map)
+
+- `MapDots` — Fills polygons with dots. Pass a parsed FeatureCollection and set the projection on Map.
+- `MapDotsProps` — Props accepted by MapDots.
+
+Example source:
+
+- [DotMapExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/DotMapExample.svelte)
+- [DotMapHighlightExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/DotMapHighlightExample.svelte)
+- [DotMapGlobeExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/DotMapGlobeExample.svelte)
+
+## Styling
+
+[Documentation](https://mapcn-svelte.dev/docs/styling)
+
+Example source:
+
+- [StylingExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/StylingExample.svelte)
+
+## Basemaps
+
+[Documentation](https://mapcn-svelte.dev/docs/basemaps)
+
+Example source:
+
+- [CustomStyleExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/CustomStyleExample.svelte)
+- [BlankMapExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/BlankMapExample.svelte)
+
+## Using MapLibre
 
 [Documentation](https://mapcn-svelte.dev/docs/advanced-usage)
 
 Example source:
 
-- [AdvancedUsageExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/b487adf280f0d20cf4b377b8e116db3017669cab/src/lib/components/docs/preview/examples/AdvancedUsageExample.svelte)
-- [CustomLayerExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/b487adf280f0d20cf4b377b8e116db3017669cab/src/lib/components/docs/preview/examples/CustomLayerExample.svelte)
-- [LayerMarkersExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/b487adf280f0d20cf4b377b8e116db3017669cab/src/lib/components/docs/preview/examples/LayerMarkersExample.svelte)
+- [AdvancedUsageExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/AdvancedUsageExample.svelte)
+- [CustomLayerExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/CustomLayerExample.svelte)
+- [LayerMarkersExample.svelte](https://raw.githubusercontent.com/MariusLang/mapcn-svelte/a81bb5af154f56acf760cf2b82678069a8a23071/src/lib/components/docs/preview/examples/LayerMarkersExample.svelte)

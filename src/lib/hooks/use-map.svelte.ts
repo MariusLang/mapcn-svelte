@@ -5,6 +5,7 @@ type MapContext = {
 	getMap: () => MapLibreGL.Map | null;
 	isLoaded: () => boolean;
 	isStyleReady: () => boolean;
+	isGlobe?: () => boolean;
 	resolvedTheme?: () => "light" | "dark";
 };
 
@@ -25,6 +26,9 @@ export function useMap() {
 		},
 		get isStyleReady() {
 			return isStyleReady;
+		},
+		get isGlobe() {
+			return mapCtx?.isGlobe?.() ?? false;
 		},
 		get resolvedTheme() {
 			return resolvedTheme;

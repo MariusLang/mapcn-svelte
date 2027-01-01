@@ -17,7 +17,7 @@
 
 		<section class="animate-fade-up animate-stagger" style="--stagger: 4.5">
 			<div
-				class="relative h-[34rem] overflow-hidden mask-b-from-65% max-md:mask-r-from-85% max-md:mask-l-from-85% md:h-[44rem] lg:h-[clamp(52rem,calc(100svh-28.5rem),90rem)]"
+				class="relative h-[34rem] overflow-hidden mask-b-from-65% max-md:mask-r-from-85% max-md:mask-l-from-85% md:h-[44rem] lg:h-[clamp(52rem,calc(100svh-30rem),90rem)]"
 			>
 				<MapWall />
 			</div>

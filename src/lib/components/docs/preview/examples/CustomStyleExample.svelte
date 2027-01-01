@@ -23,7 +23,7 @@
 	}
 </script>
 
-<div class="relative h-[420px] w-full">
+<div class="relative h-[400px] w-full">
 	<Map
 		center={[-0.1276, 51.5074]}
 		zoom={15}

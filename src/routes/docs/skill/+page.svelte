@@ -34,7 +34,7 @@
 <DocsLayout
 	pathname="/docs/skill"
 	title="Agent Skill"
-	description="Teach your coding agent MapCN Svelte so it can install the right components and build maps in your app."
+	description="Teach your coding agent to build maps with mapcn-svelte."
 >
 	<DocsSection title="Installation">
 		<InstallCommand cli="skills add" name={skillSource} />

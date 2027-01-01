@@ -115,7 +115,7 @@
 	];
 </script>
 
-<div class="relative h-[420px] w-full">
+<div class="relative h-[400px] w-full">
 	<Map center={[20, 20]} zoom={0.6}>
 		<MapArc
 			data={lanes}

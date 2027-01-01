@@ -2,6 +2,7 @@ import { error } from "@sveltejs/kit";
 import type { PageLoad } from "./$types";
 
 const blockComponents: Record<string, () => Promise<{ default: unknown }>> = {
+	"realtime-visitors": () => import("$lib/registry/blocks/realtime-visitors/Page.svelte"),
 	"analytics-map": () => import("$lib/registry/blocks/analytics-map/Page.svelte"),
 	"analytics-card": () => import("$lib/registry/blocks/analytics-card/Page.svelte"),
 	"community-globe": () => import("$lib/registry/blocks/community-globe/Page.svelte"),

@@ -1,8 +1,5 @@
 <script lang="ts">
 	import { cn } from "$lib/utils";
-	import { browser } from "$app/env";
-	import { onDestroy } from "svelte";
-
 	interface TocItem {
 		title: string;
 		slug: string;
@@ -11,48 +8,55 @@
 	let { items, className }: { items: TocItem[]; className?: string } = $props();
 
 	let activeId = $state<string | null>(null);
-	let observer: IntersectionObserver | null = null;
+	let lockedAt: number | null = null;
+
+	function selectItem(event: MouseEvent, slug: string) {
+		if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+		activeId = slug;
+		requestAnimationFrame(() => {
+			lockedAt = window.scrollY;
+			activeId = slug;
+		});
+	}
 
 	$effect(() => {
-		if (!browser) return;
-
-		const itemIds = items.map((item) => item.slug);
-		activeId = itemIds[0] ?? null;
-
-		observer = new IntersectionObserver(
-			(entries) => {
-				for (const entry of entries) {
-					if (entry.isIntersecting) {
-						activeId = entry.target.id;
-						break;
-					}
-				}
-			},
-			{ rootMargin: "0% 0% -80% 0%" }
-		);
-
-		for (const id of itemIds) {
-			const element = document.getElementById(id);
-			if (element) observer.observe(element);
+		const headings = items.map(({ slug }) => document.getElementById(slug));
+		lockedAt = null;
+		function update() {
+			if (lockedAt !== null && Math.abs(window.scrollY - lockedAt) < 1) return;
+			lockedAt = null;
+			const height = document.documentElement.scrollHeight;
+			const atBottom =
+				height > window.innerHeight && window.innerHeight + window.scrollY >= height - 4;
+			activeId = atBottom
+				? (items.at(-1)?.slug ?? null)
+				: (headings.findLast((el) => el && el.getBoundingClientRect().top <= 128)?.id ??
+					items[0]?.slug ??
+					null);
 		}
-
-		return () => observer?.disconnect();
+		update();
+		window.addEventListener("scroll", update, { passive: true });
+		return () => window.removeEventListener("scroll", update);
 	});
-
-	onDestroy(() => observer?.disconnect());
 </script>
 
 {#if items?.length}
-	<nav aria-label="On this page" class={cn("flex flex-col gap-0.5", className)}>
-		<p class="text-muted-foreground mb-4 text-xs font-medium">On This Page</p>
-		<div class="flex flex-col gap-1.5">
+	<nav aria-label="On this page" class={cn("flex flex-col", className)}>
+		<p class="text-foreground mb-4 text-sm font-medium">On this page</p>
+		<div
+			class="before:bg-border relative flex flex-col before:absolute before:inset-y-1.5 before:left-0 before:w-px"
+		>
 			{#each items as item (item.slug)}
 				{@const isActive = item.slug === activeId}
 				<a
+					onclick={(event) => selectItem(event, item.slug)}
+					aria-current={isActive ? "location" : undefined}
 					href={`#${item.slug}`}
 					class={cn(
-						"py-0.5 text-[0.8rem] no-underline transition-colors",
-						isActive ? "text-foreground font-medium" : "text-muted-foreground hover:text-foreground"
+						"relative py-1.5 pl-3 text-sm no-underline transition-colors before:absolute before:inset-y-1.5 before:left-0 before:w-px",
+						isActive
+							? "text-foreground before:bg-foreground"
+							: "text-muted-foreground hover:text-foreground"
 					)}
 				>
 					{item.title}

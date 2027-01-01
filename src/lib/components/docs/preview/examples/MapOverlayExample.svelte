@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Map, MapGeoJSON } from "$lib/registry/blocks/map";
+	import { Map, MapGeoJSON } from "$lib/components/ui/map";
 
 	const area: GeoJSON.FeatureCollection = {
 		type: "FeatureCollection",
@@ -25,7 +25,7 @@
 	};
 </script>
 
-<div class="h-[420px] w-full">
+<div class="h-[400px] w-full">
 	<Map center={[-122.41, 37.772]} zoom={12}>
 		<MapGeoJSON
 			data={area}

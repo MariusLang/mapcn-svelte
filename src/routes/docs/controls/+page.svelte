@@ -6,7 +6,7 @@
 	import { ComponentPreview } from "$lib/components/docs/preview";
 	import MapControlsExample from "$lib/components/docs/preview/examples/MapControlsExample.svelte";
 
-	const controlsSource = $derived(page.data.basicMapSource);
+	const controlsSource = $derived(page.data.controlsSource);
 	const controlsHighlighted = $derived(page.data.controlsHighlighted);
 </script>
 
@@ -16,17 +16,17 @@
 
 <DocsLayout
 	title="Controls"
-	description="Add interactive controls to your map for zoom, compass, location, and fullscreen."
+	description="Add zoom, compass, location and fullscreen controls."
 	pathname="/docs/controls"
 >
-	<DocsSection title="Basic Usage">
+	<ComponentPreview code={controlsSource} highlightedCode={controlsHighlighted}>
+		<MapControlsExample />
+	</ComponentPreview>
+	<DocsSection>
 		<p>
 			The
 			<DocsCode>MapControls</DocsCode>
 			component provides a set of interactive controls that can be positioned on any corner of the map.
 		</p>
-		<ComponentPreview code={controlsSource} highlightedCode={controlsHighlighted}>
-			<MapControlsExample />
-		</ComponentPreview>
 	</DocsSection>
 </DocsLayout>

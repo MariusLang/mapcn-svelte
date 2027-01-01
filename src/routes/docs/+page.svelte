@@ -115,35 +115,9 @@
 
 	<DocsSection title="Any Map Style">
 		<p>
-			mapcn-svelte works with any
-			<DocsLink href="https://maplibre.org/maplibre-style-spec/" external>
-				MapLibre-compatible tiles
-			</DocsLink>
-			. This means you can use tiles from virtually any provider:
+			Keep the default CARTO tiles, start with a blank canvas, or use another MapLibre-compatible
+			provider. See <DocsLink href="/docs/basemaps">Basemaps</DocsLink> for examples.
 		</p>
-		<ul>
-			<li>
-				<DocsLink href="https://www.openstreetmap.org" external>OpenStreetMap</DocsLink>
-				- Community-driven, open-source map data
-			</li>
-			<li>
-				<DocsLink href="https://carto.com/basemaps" external>Carto</DocsLink>
-				- Clean, minimal basemaps perfect for data visualization
-			</li>
-			<li>
-				<DocsLink href="https://www.maptiler.com" external>MapTiler</DocsLink>
-				- Beautiful vector tiles with extensive customization options
-			</li>
-			<li>
-				<DocsLink href="https://stadiamaps.com" external>Stadia Maps</DocsLink>
-				- Fast, reliable tile hosting with multiple styles
-			</li>
-			<li>
-				<DocsLink href="https://www.thunderforest.com" external>Thunderforest</DocsLink>
-				- Specialized maps for outdoors, cycling, and transport
-			</li>
-			<li>And any other provider that supports the MapLibre style spec</li>
-		</ul>
 	</DocsSection>
 
 	<DocsSection title="Features">
